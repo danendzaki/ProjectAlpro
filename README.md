@@ -15,8 +15,8 @@ Aplikasi kasir dan manajemen reservasi lapangan olahraga berbasis terminal (CLI)
 1. Pastikan **Python 3** sudah terpasang di komputer Anda.
 2. Clone repositori ini:
    ```bash
-   git clone https://github.com/username-anda/sistem-reservasi-lapangan.git
-   cd sistem-reservasi-lapangan
+   git clone https://github.com/username-anda/xxxxx-xxxxxxx-xxxxx.git
+   cd xxxx-xxxxxxx-xxxxx
    ```
 3. Jalankan program:
    ```bash
