@@ -1,33 +1,34 @@
 import datetime
 
 # 1. DATA UTAMA (Dictionary & List)
-
 lapangan = {
-    "1": {"nama": "Futsal", "siang": 100000, "malam": 150000, "terisi": {}},
-    "2": {"nama": "Badminton", "siang": 50000, "malam": 75000, "terisi": {}},
-    "3": {"nama": "Basket", "siang": 120000, "malam": 170000, "terisi": {}}
+    "1": {"nama": "Futsal", "tarif": 100000, "terisi": {}},
+    "2": {"nama": "Badminton", "tarif": 50000, "terisi": {}},
+    "3": {"nama": "Basket", "tarif": 120000, "terisi": {}}
 }
-
 daftar_reservasi = []
 
+
 # 2. FUNGSI-FUNGSI PROGRAM
-
-
-def tampilkan_lapangan():
+def pilih_lapangan():
     print("\n=== DAFTAR LAPANGAN ===")
     for kode, info in lapangan.items():
-        print(f"{kode}. {info['nama']} | Siang: Rp{info['siang']:,}/jam | Malam: Rp{info['malam']:,}/jam")
-    print("(Jam buka 08:00 - 22:00 | Malam mulai jam 18:00 | Sewa >= 3 jam diskon 10%)")
+        print(f"{kode}. {info['nama']} - Rp{info['tarif']:,}/jam")
+    print("(Buka 08:00-22:00 | Sewa >= 3 jam diskon 10%)")
 
-
-def cek_jadwal():
-    tampilkan_lapangan()
     kode = input("Pilih nomor lapangan: ")
     if kode not in lapangan:
         print("Lapangan tidak ditemukan!")
+        return ""
+    return kode
+
+
+def cek_jadwal():
+    kode = pilih_lapangan()
+    if kode == "":
         return
 
-    tgl = input("Masukkan tanggal (contoh 27-11-2026): ")
+    tgl = input("Tanggal (contoh 27-11-2026): ")
     terisi = lapangan[kode]["terisi"].get(tgl, [])
 
     print(f"\n--- Jadwal {lapangan[kode]['nama']} ({tgl}) ---")
@@ -38,24 +39,16 @@ def cek_jadwal():
             print(f"Jam {jam:02d}:00 : Kosong")
 
 
-def hitung_total(kode, jam_mulai, durasi):
-    total = 0
-    for jam in range(jam_mulai, jam_mulai + durasi):
-        if jam < 18:
-            total += lapangan[kode]["siang"]
-        else:
-            total += lapangan[kode]["malam"]
-
+def hitung_total(kode, durasi):
+    total = lapangan[kode]["tarif"] * durasi
     if durasi >= 3:
         total = int(total * 0.9)  # Diskon 10%
     return total
 
 
 def buat_reservasi():
-    tampilkan_lapangan()
-    kode = input("\nPilih nomor lapangan: ")
-    if kode not in lapangan:
-        print("Lapangan tidak ditemukan!")
+    kode = pilih_lapangan()
+    if kode == "":
         return
 
     nama = input("Nama pemesan: ")
@@ -63,25 +56,22 @@ def buat_reservasi():
     jam = int(input("Jam mulai (8 - 21): "))
     durasi = int(input("Durasi sewa (jam): "))
 
-    # Cek jam operasional (08:00 - 22:00)
     if jam < 8 or durasi < 1 or jam + durasi > 22:
-        print("Jam atau durasi tidak valid! (Buka jam 08:00 - 22:00)")
+        print("Jam atau durasi tidak valid! (Buka 08:00 - 22:00)")
         return
 
-    # Buat daftar kosong untuk tanggal baru jika belum ada
     if tgl not in lapangan[kode]["terisi"]:
         lapangan[kode]["terisi"][tgl] = []
+    jadwal = lapangan[kode]["terisi"][tgl]
 
-    # Cek apakah jam yang diminta sudah terisi
     for j in range(jam, jam + durasi):
-        if j in lapangan[kode]["terisi"][tgl]:
-            print(f"Maaf, jam {j:02d}:00 di tanggal {tgl} sudah dipesan!")
+        if j in jadwal:
+            print(f"Maaf, jam {j:02d}:00 tanggal {tgl} sudah dipesan!")
             return
 
-    # Hitung biaya dan proses pembayaran
-    total = hitung_total(kode, jam, durasi)
-    print(f"Total yang harus dibayar: Rp{total:,}")
-    bayar_teks = input("Masukkan uang bayar: Rp").replace(",", "").replace(".", "").strip()
+    total = hitung_total(kode, durasi)
+    print(f"Total bayar: Rp{total:,}")
+    bayar_teks = input("Uang bayar: Rp").replace(",", "").replace(".", "").strip()
     if not bayar_teks.isdigit():
         print("Input uang bayar harus angka!")
         return
@@ -91,30 +81,18 @@ def buat_reservasi():
         print("Uang kurang! Reservasi dibatalkan.")
         return
 
-    # Simpan jam ke jadwal dan catat ke daftar reservasi
     for j in range(jam, jam + durasi):
-        lapangan[kode]["terisi"][tgl].append(j)
+        jadwal.append(j)
 
     daftar_reservasi.append({
-        "nama": nama,
-        "kode": kode,
-        "lapangan": lapangan[kode]["nama"],
-        "tgl": tgl,
-        "jam": jam,
-        "durasi": durasi,
-        "total": total
+        "nama": nama, "kode": kode, "lapangan": lapangan[kode]["nama"],
+        "tgl": tgl, "jam": jam, "durasi": durasi, "total": total
     })
 
     waktu = datetime.datetime.now().strftime("%d-%m-%Y %H:%M")
-    print("\n--- STRUK RESERVASI ---")
-    print(f"Waktu   : {waktu}")
-    print(f"Pemesan : {nama}")
-    print(f"Lapangan: {lapangan[kode]['nama']}")
-    print(f"Jadwal  : {tgl}, Jam {jam:02d}:00 ({durasi} jam)")
-    print(f"Total   : Rp{total:,}")
-    print(f"Bayar   : Rp{bayar:,}")
-    print(f"Kembali : Rp{bayar - total:,}")
-    print("-----------------------")
+    print(f"\n--- STRUK RESERVASI ({waktu}) ---")
+    print(f"{nama} | {lapangan[kode]['nama']} | {tgl} Jam {jam:02d}:00 ({durasi} jam)")
+    print(f"Total: Rp{total:,} | Bayar: Rp{bayar:,} | Kembali: Rp{bayar - total:,}")
 
 
 def lihat_reservasi():
@@ -133,7 +111,7 @@ def batalkan_reservasi():
     if len(daftar_reservasi) == 0:
         return
 
-    nomor = int(input("Pilih nomor reservasi yang dibatalkan: ")) - 1
+    nomor = int(input("Nomor reservasi yang dibatalkan: ")) - 1
     if nomor < 0 or nomor >= len(daftar_reservasi):
         print("Nomor tidak valid!")
         return
@@ -141,21 +119,13 @@ def batalkan_reservasi():
     r = daftar_reservasi.pop(nomor)
     for j in range(r["jam"], r["jam"] + r["durasi"]):
         lapangan[r["kode"]]["terisi"][r["tgl"]].remove(j)
+    print(f"Reservasi {r['nama']} berhasil dibatalkan.")
 
-    print(f"Reservasi atas nama {r['nama']} berhasil dibatalkan.")
 
-
-# ==========================================================
 # 3. PROGRAM UTAMA (While Loop)
-# ==========================================================
-
 while True:
     print("\n=== MENU GOR OLAHRAGA ===")
-    print("1. Cek Jadwal Lapangan")
-    print("2. Buat Reservasi")
-    print("3. Lihat Daftar Reservasi")
-    print("4. Batalkan Reservasi")
-    print("5. Keluar")
+    print("1. Cek Jadwal\n2. Buat Reservasi\n3. Lihat Reservasi\n4. Batalkan Reservasi\n5. Keluar")
     pilih = input("Pilih menu (1-5): ")
 
     if pilih == "1":
