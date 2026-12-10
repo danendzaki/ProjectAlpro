@@ -126,6 +126,11 @@ def batalkan_reservasi():
 
 
 # 3. PROGRAM UTAMA (While Loop)
+
+print("\n" + "=" * 30)
+print("SELAMAT DATANG DI GOR ANGKASA")
+print("=" * 30)
+
 while True:
     print("\n=== MENU GOR OLAHRAGA ===")
     print("1. Cek Jadwal\n2. Buat Reservasi\n3. Lihat Reservasi\n4. Batalkan Reservasi\n5. Keluar")
@@ -140,7 +145,9 @@ while True:
     elif pilih == "4":
         batalkan_reservasi()
     elif pilih == "5":
-        print("Terima kasih!")
+        print("\n" + "=" * 71)
+        print("Terimakasih telah menggunakan layanan GOR ANGKASA! Sampai jumpa kembali.")
+        print("=" * 71)
         break
     else:
         print("Pilihan tidak valid!")
