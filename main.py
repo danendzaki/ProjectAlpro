@@ -3,9 +3,9 @@ import datetime
 # 1. DATA UTAMA (Dictionary & List)
 
 lapangan = {
-    "1": {"nama": "Futsal", "siang": 100000, "malam": 150000, "terisi": {}},
-    "2": {"nama": "Badminton", "siang": 50000, "malam": 75000, "terisi": {}},
-    "3": {"nama": "Basket", "siang": 120000, "malam": 170000, "terisi": {}}
+    "1": {"nama": "Futsal", "tarif": 100000, "terisi": {}},
+    "2": {"nama": "Badminton", "tarif": 50000, "terisi": {}},
+    "3": {"nama": "Basket", "tarif": 120000, "terisi": {}}
 }
 
 daftar_reservasi = []
@@ -16,8 +16,8 @@ daftar_reservasi = []
 def tampilkan_lapangan():
     print("\n=== DAFTAR LAPANGAN ===")
     for kode, info in lapangan.items():
-        print(f"{kode}. {info['nama']} | Siang: Rp{info['siang']:,}/jam | Malam: Rp{info['malam']:,}/jam")
-    print("(Jam buka 08:00 - 22:00 | Malam mulai jam 18:00 | Sewa >= 3 jam diskon 10%)")
+        print(f"{kode}. {info['nama']} | Tarif: Rp{info['tarif']:,}/jam")
+    print("(Jam buka 08:00 - 22:00 | Sewa >= 3 jam diskon 10%)")
 
 
 def cek_jadwal():
@@ -38,14 +38,8 @@ def cek_jadwal():
             print(f"Jam {jam:02d}:00 : Kosong")
 
 
-def hitung_total(kode, jam_mulai, durasi):
-    total = 0
-    for jam in range(jam_mulai, jam_mulai + durasi):
-        if jam < 18:
-            total += lapangan[kode]["siang"]
-        else:
-            total += lapangan[kode]["malam"]
-
+def hitung_total(kode, durasi):
+    total = lapangan[kode]["tarif"] * durasi
     if durasi >= 3:
         total = int(total * 0.9)  # Diskon 10%
     return total
@@ -79,7 +73,7 @@ def buat_reservasi():
             return
 
     # Hitung biaya dan proses pembayaran
-    total = hitung_total(kode, jam, durasi)
+    total = hitung_total(kode, durasi)
     print(f"Total yang harus dibayar: Rp{total:,}")
     bayar_teks = input("Masukkan uang bayar: Rp").replace(",", "").replace(".", "").strip()
     if not bayar_teks.isdigit():
