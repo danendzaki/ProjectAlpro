@@ -15,8 +15,8 @@ Aplikasi kasir dan manajemen reservasi lapangan olahraga berbasis terminal (CLI)
 1. Pastikan **Python 3** sudah terpasang di komputer Anda.
 2. Clone repositori ini:
    ```bash
-   git clone https://github.com/username-anda/xxxxx-xxxxxxx-xxxxx.git
-   cd xxxx-xxxxxxx-xxxxx
+   git clone https://github.com/danendzaki/ProjectAlpro.git
+   cd Final Project
    ```
 3. Jalankan program:
    ```bash
