@@ -16,6 +16,7 @@ def pilih_lapangan():
         print(f"{kode}. {info['nama']} - Rp{info['tarif']:,}/jam")
     print("(Buka 08:00-22:00 | Sewa >= 3 jam diskon 10%)")
 
+
     kode = input("Pilih nomor lapangan: ")
     if kode not in lapangan:
         print("Lapangan tidak ditemukan!")
@@ -69,9 +70,11 @@ def buat_reservasi():
             print(f"Maaf, jam {j:02d}:00 tanggal {tgl} sudah dipesan!")
             return
 
+
     total = hitung_total(kode, durasi)
     print(f"Total bayar: Rp{total:,}")
     bayar_teks = input("Uang bayar: Rp").replace(",", "").replace(".", "").strip()
+
     if not bayar_teks.isdigit():
         print("Input uang bayar harus angka!")
         return
@@ -141,5 +144,3 @@ while True:
         break
     else:
         print("Pilihan tidak valid!")
-
-print("hello world")
