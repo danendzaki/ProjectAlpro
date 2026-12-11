@@ -8,7 +8,6 @@ lapangan = {
 
 daftar_reservasi = []
 
-#fungsi-fungsi
 def pilih_lapangan():
     print("\n==== DAFTAR LAPANGAN ====")
     for kode, info in lapangan.items():
@@ -47,15 +46,22 @@ def buat_reservasi():
     if kode == "":
         return
     
-    nama = input("Nama Pemesan: ")
-    tgl = input("Masukkan Tanggal main (contoh 12-12-2026: )")
+    nama = input("Nama Pemesan: ").strip()
+    tgl = input("Masukkan Tanggal main (contoh 12-12-2026: )").strip()
+    if nama == "" or tgl == "":
+        print("Nama dan tanggal tidak boleh kosong")
+        return
+    
     try:
         jam = int(input("Jam mulai (8 - 21): "))
         durasi = int(input("Durasi sewa (jam): "))
     except ValueError:
-        if jam < 8 or durasi < 1 or jam + durasi > 22:
-            print("jam atau durasi tidak valid!")
-            return
+        print("Jam harus berupa angka")
+        return
+    
+    if jam < 8 or durasi < 1 or jam + durasi > 22:
+        print("jam atau durasi tidak valid!")
+        return
     
     if tgl not in lapangan[kode]["terisi"]:
         lapangan[kode]["terisi"][tgl] = []
@@ -65,7 +71,7 @@ def buat_reservasi():
         if j in jadwal:
             print(f"Maaf, jam {j:02d}:00 tanggal {tgl} sudah dipesan!")
             return
-        
+
     total = hitung_total(kode, durasi)
     print(f"Total bayar: Rp{total:,}")
     
