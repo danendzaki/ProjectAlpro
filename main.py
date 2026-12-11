@@ -49,12 +49,13 @@ def buat_reservasi():
     
     nama = input("Nama Pemesan: ")
     tgl = input("Masukkan Tanggal main (contoh 12-12-2026: )")
-    jam = int(input("Jam mulai (8 - 21): "))
-    durasi = int(input("Durasi sewa (jam): "))
-    
-    if jam < 8 or durasi < 1 or jam + durasi > 22:
-        print("jam atau durasi tidak valid!")
-        return
+    try:
+        jam = int(input("Jam mulai (8 - 21): "))
+        durasi = int(input("Durasi sewa (jam): "))
+    except ValueError:
+        if jam < 8 or durasi < 1 or jam + durasi > 22:
+            print("jam atau durasi tidak valid!")
+            return
     
     if tgl not in lapangan[kode]["terisi"]:
         lapangan[kode]["terisi"][tgl] = []
@@ -67,7 +68,12 @@ def buat_reservasi():
         
     total = hitung_total(kode, durasi)
     print(f"Total bayar: Rp{total:,}")
-    bayar_teks = input("Masukkan uang pembayaran: Rp").replace(",","").replace(".","").strip()
+    
+    try:
+        bayar_teks = input("Masukkan uang pembayaran: Rp").replace(",","").replace(".","").strip()
+    except ValueError:
+        print("input harus berupa angka")
+        return
     
     if not bayar_teks.isdigit():
         print("input uang bayar harus angka!")
@@ -106,7 +112,12 @@ def batalkan_reservasi():
     if len(daftar_reservasi) == 0:
         return
     
-    nomor = int(input("Nomor reservasi yang dibatalkan: ")) - 1
+    try:
+        nomor = int(input("Nomor reservasi yang dibatalkan: ")) - 1
+    except ValueError:
+        print("Nomor harus berupa angka")
+        return
+    
     if nomor < 0 or nomor >= len(daftar_reservasi):
         print("Nomor tidak valid!")
         return
